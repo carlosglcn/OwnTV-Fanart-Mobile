@@ -7,3 +7,5 @@ Versión de pruebas de OwnTV Fanart. Se instala al lado de la normal.
 - 🎬 Al retomar una película o un episodio con mpv ya no salta a ExoPlayer tras unos 30 s: la app lo daba por congelado porque mpv empieza en el fotograma clave anterior al punto guardado (unos segundos antes), aunque se estaba viendo bien. Ahora el avance se mide segundo a segundo.
 
 - 🔎 Informe de reproducción: cuando una película parece congelada en mpv, apunta lo que mpv ve en ese momento (reloj, audio, caché, pausa) para encontrar la causa.
+
+- ⏭️ Un episodio que pasa de mpv a ExoPlayer ya no salta solo al siguiente: durante el minuto posterior al cambio, un «final» no se da por bueno. El informe apunta cada final de película o episodio (posición, duración y reproductor).
