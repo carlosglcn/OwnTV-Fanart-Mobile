@@ -502,7 +502,8 @@ class VodTuner(
     }
 
     private suspend fun savedPositionMs(profileId: Long, mediaType: MediaType, itemId: Long): Long =
-        withContext(Dispatchers.IO) { progressDao.get(profileId, mediaType, itemId)?.positionMs ?: 0L }
+        // glcn: a finished one (≥95 %) starts again from the beginning instead of on its last second.
+        withContext(Dispatchers.IO) { progressDao.get(profileId, mediaType, itemId)?.takeUnless { it.durationMs > 0 && it.positionMs >= (it.durationMs * 0.95f).toLong() }?.positionMs ?: 0L }
 
     /** Stop playing altogether — the mini player's close button, and nothing else. */
     fun stop() {
