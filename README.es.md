@@ -5,7 +5,7 @@
 🇬🇧 **[Read in English](README.md)**
 
 **Una versión no oficial y modificada de [OwnTV Mobile](https://github.com/ahXN00/OwnTV_Mobile) de [ahXN00](https://github.com/ahXN00)**,
-mantenida por [Carlos (carlosglcn)](https://github.com/carlosglcn). Conserva todo lo que hace OwnTV y pone las
+mantenida por [Carlos (galcn10)](https://github.com/galcn10). Conserva todo lo que hace OwnTV y pone las
 imágenes en primer plano: el fanart de la guía en Inicio, TV en directo y la guía, y algunos extras más.
 
 > Los problemas de esta versión, por favor, repórtalos **aquí**, no al autor original.
