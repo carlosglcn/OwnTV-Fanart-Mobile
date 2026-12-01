@@ -99,10 +99,10 @@ class OwnTVMobileApp : Application(), androidx.work.Configuration.Provider {
         // This app's own releases, not the television's. Left at its default, an update check here
         // would offer OwnTV-v*.apk — a different applicationId, which the installer refuses after
         // the whole download.
-        CoreBuildInfo.releaseRepo = "carlosglcn/OwnTV-Fanart-Mobile" // glcn: our own releases
+        CoreBuildInfo.releaseRepo = "galcn10/OwnTV-Fanart-Mobile" // glcn: our own releases
         // glcn: the beta is published only to a private repository, read with the token pasted once in About.
         if (BuildConfig.GLCN_BETA) {
-            CoreBuildInfo.releaseRepo = "carlosglcn/OwnTV-Fanart-Beta"
+            CoreBuildInfo.releaseRepo = "galcn10/OwnTV-Fanart-Beta"
             CoreBuildInfo.releaseTag = "beta-mobile"
             CoreBuildInfo.releaseNeedsToken = true
         }

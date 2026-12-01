@@ -1,4 +1,4 @@
-<p align="center"><img src="https://raw.githubusercontent.com/carlosglcn/OwnTV-Fanart/main/extras/glcn/banner.png" alt="OwnTV Fanart" width="640"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/galcn10/OwnTV-Fanart/main/extras/glcn/banner.png" alt="OwnTV Fanart" width="640"></p>
 
 # OwnTV Fanart
 
@@ -16,13 +16,13 @@ https://github.com/user-attachments/assets/faacb82b-6903-47c0-ae53-6854024aa5b6
 
 | Device | Latest release | Downloader code |
 |---|---|---|
-| Android TV (NVIDIA SHIELD, Google TV, Fire TV…) | [OwnTV-Fanart.apk](https://github.com/carlosglcn/OwnTV-Fanart/releases/latest/download/OwnTV-Fanart.apk) | **`6823827`** |
-| Android phone / tablet | [OwnTV-Fanart-Mobile.apk](https://github.com/carlosglcn/OwnTV-Fanart-Mobile/releases/latest/download/OwnTV-Fanart-Mobile.apk) | **`6823148`** |
+| Android TV (NVIDIA SHIELD, Google TV, Fire TV…) | [OwnTV-Fanart.apk](https://github.com/galcn10/OwnTV-Fanart/releases/latest/download/OwnTV-Fanart.apk) | **`6823827`** |
+| Android phone / tablet | [OwnTV-Fanart-Mobile.apk](https://github.com/galcn10/OwnTV-Fanart-Mobile/releases/latest/download/OwnTV-Fanart-Mobile.apk) | **`6823148`** |
 
 On a TV, open **Downloader** (by AFTVnews), type the code and install — it always fetches the newest version.
 
-[![TV downloads](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fcarlosglcn%2FOwnTV-Fanart%2Fstats%2Fdownloads.json&query=%24.total&label=TV%20downloads&color=00c2a8)](https://github.com/carlosglcn/OwnTV-Fanart/releases)
-[![Phone downloads](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fcarlosglcn%2FOwnTV-Fanart-Mobile%2Fstats%2Fdownloads.json&query=%24.total&label=Phone%20downloads&color=00c2a8)](https://github.com/carlosglcn/OwnTV-Fanart-Mobile/releases)
+[![TV downloads](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fgalcn10%2FOwnTV-Fanart%2Fstats%2Fdownloads.json&query=%24.total&label=TV%20downloads&color=00c2a8)](https://github.com/galcn10/OwnTV-Fanart/releases)
+[![Phone downloads](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fgalcn10%2FOwnTV-Fanart-Mobile%2Fstats%2Fdownloads.json&query=%24.total&label=Phone%20downloads&color=00c2a8)](https://github.com/galcn10/OwnTV-Fanart-Mobile/releases)
 
 It installs **beside** the official app (its own package, `tv.own.owntv.glcn`), and tells you in-app when a new version is out.
 
@@ -30,7 +30,7 @@ It installs **beside** the official app (its own package, `tv.own.owntv.glcn`), 
 
 OwnTV Fanart is free and made in spare time. If it makes your TV nicer, you can buy me a coffee — it is never expected, and always appreciated.
 
-<p align="center"><a href="https://ko-fi.com/galcn10"><img src="https://raw.githubusercontent.com/carlosglcn/OwnTV-Fanart/main/extras/glcn/support.svg" alt="Enjoying OwnTV Fanart? Support the project on Ko-fi" width="560"></a></p>
+<p align="center"><a href="https://ko-fi.com/galcn10"><img src="https://raw.githubusercontent.com/galcn10/OwnTV-Fanart/main/extras/glcn/support.svg" alt="Enjoying OwnTV Fanart? Support the project on Ko-fi" width="560"></a></p>
 
 ## ✨ What is different from OwnTV
 
