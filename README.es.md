@@ -1,4 +1,4 @@
-<p align="center"><img src="https://raw.githubusercontent.com/carlosglcn/OwnTV-Fanart/main/extras/glcn/banner.png" alt="OwnTV Fanart" width="640"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/galcn10/OwnTV-Fanart/main/extras/glcn/banner.png" alt="OwnTV Fanart" width="640"></p>
 
 # OwnTV Fanart
 
@@ -16,8 +16,8 @@ https://github.com/user-attachments/assets/faacb82b-6903-47c0-ae53-6854024aa5b6
 
 | Dispositivo | Última versión | Código de Downloader |
 |---|---|---|
-| Android TV (NVIDIA SHIELD, Google TV, Fire TV…) | [OwnTV-Fanart.apk](https://github.com/carlosglcn/OwnTV-Fanart/releases/latest/download/OwnTV-Fanart.apk) | **`6823827`** |
-| Móvil / tablet Android | [OwnTV-Fanart-Mobile.apk](https://github.com/carlosglcn/OwnTV-Fanart-Mobile/releases/latest/download/OwnTV-Fanart-Mobile.apk) | **`6823148`** |
+| Android TV (NVIDIA SHIELD, Google TV, Fire TV…) | [OwnTV-Fanart.apk](https://github.com/galcn10/OwnTV-Fanart/releases/latest/download/OwnTV-Fanart.apk) | **`6823827`** |
+| Móvil / tablet Android | [OwnTV-Fanart-Mobile.apk](https://github.com/galcn10/OwnTV-Fanart-Mobile/releases/latest/download/OwnTV-Fanart-Mobile.apk) | **`6823148`** |
 
 En una TV, abre **Downloader** (de AFTVnews), escribe el código e instala: siempre descarga la última versión.
 
@@ -27,7 +27,7 @@ Se instala **junto** a la app oficial (su propio paquete, `tv.own.owntv.glcn`) y
 
 OwnTV Fanart es gratis y se hace en ratos libres. Si te gusta cómo deja tu TV, puedes invitarme a un café: nunca se espera y siempre se agradece.
 
-<p align="center"><a href="https://ko-fi.com/galcn10"><img src="https://raw.githubusercontent.com/carlosglcn/OwnTV-Fanart/main/extras/glcn/support.svg" alt="¿Te gusta OwnTV Fanart? Apoya el proyecto en Ko-fi" width="560"></a></p>
+<p align="center"><a href="https://ko-fi.com/galcn10"><img src="https://raw.githubusercontent.com/galcn10/OwnTV-Fanart/main/extras/glcn/support.svg" alt="¿Te gusta OwnTV Fanart? Apoya el proyecto en Ko-fi" width="560"></a></p>
 
 ## ✨ Qué cambia respecto a OwnTV
 

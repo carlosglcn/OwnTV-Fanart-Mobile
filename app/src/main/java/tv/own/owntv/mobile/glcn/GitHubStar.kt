@@ -27,7 +27,7 @@ import tv.own.owntv.mobile.ui.stage.StageSheetHeader
  * lives in the app's own preferences, so updates keep it; only uninstalling or clearing data resets it.
  */
 object GitHubStar {
-    const val URL = "https://github.com/carlosglcn/OwnTV-Fanart-Mobile"
+    const val URL = "https://github.com/galcn10/OwnTV-Fanart-Mobile"
     const val KOFI_URL = "https://ko-fi.com/galcn10"
 
     private const val FILE = "glcn_star"

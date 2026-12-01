@@ -400,7 +400,7 @@ internal fun loggedWhen(atMs: Long): String {
 }
 
 private const val GITHUB_REPO = "github.com/ahXN00/OwnTV_Mobile"
-private const val GLCN_REPO = "github.com/carlosglcn/OwnTV-Fanart-Mobile"
+private const val GLCN_REPO = "github.com/galcn10/OwnTV-Fanart-Mobile"
 private const val TELEGRAM_LINK = "t.me/owntvplayer"
 private const val GLCN_TELEGRAM_LINK = "t.me/owntvfanart"
 private const val KOFI_LINK = "ko-fi.com/galcn10"
