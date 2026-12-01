@@ -17,3 +17,5 @@ Versión de pruebas de OwnTV Fanart. Se instala al lado de la normal.
 - ⚡ Núcleo: las sincronizaciones largas y la escritura de la guía pueden ceder el paso a la interfaz entre tandas (en el móvil no cambia nada visible).
 
 - ✅ VLC y otros reproductores externos: al volver a la app se guarda dónde te quedaste, y un capítulo o película visto hasta el final (o dejado en los créditos) se marca como visto. Antes en el móvil no se guardaba nada.
+
+- 📺 Seguir viendo: una serie ya no desaparece tras acabar un capítulo si luego empiezas el siguiente y no llega a abrirse.
