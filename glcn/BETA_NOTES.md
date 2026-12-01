@@ -15,3 +15,5 @@ Versión de pruebas de OwnTV Fanart. Se instala al lado de la normal.
 - 🎞️ Un vídeo que la TV no decodifica por hardware (AV1 en la SHIELD) ya no pasa a ExoPlayer, que solo daba sonido: se queda en mpv. Si mpv arranca sin salida de audio con el passthrough activado, reintenta con el sonido decodificado.
 
 - ⚡ Núcleo: las sincronizaciones largas y la escritura de la guía pueden ceder el paso a la interfaz entre tandas (en el móvil no cambia nada visible).
+
+- ✅ VLC y otros reproductores externos: al volver a la app se guarda dónde te quedaste, y un capítulo o película visto hasta el final (o dejado en los créditos) se marca como visto. Antes en el móvil no se guardaba nada.

@@ -221,7 +221,7 @@ class VodTuner(
         // A protected item cannot go to an external player: no intent extra carries a licence
         // URL, so the other app would open it and fail on the first segment.
         if (settings.externalPlayerMovies.first() && movie.drmConfig == null) {
-            return handOver(movie.name, source, movie.streamUrl, movie.httpHeaders, pid, MediaType.MOVIE, movie.id, startPositionMs, movieId = movie.remoteId)
+            return handOver(movie.name, source, movie.streamUrl, movie.httpHeaders, pid, MediaType.MOVIE, movie.id, startPositionMs, movieId = movie.remoteId, knownDurationMs = (movie.durationSecs ?: 0) * 1000L)
         }
 
         if (!dataSaver.allowsStreaming()) return false
@@ -284,7 +284,7 @@ class VodTuner(
         val subtitle = episodeLabel(episode)
 
         if (settings.externalPlayerSeries.first() && episode.drmConfig == null) {
-            return handOver(title, source, episode.streamUrl, episode.httpHeaders, pid, MediaType.EPISODE, episode.id, startPositionMs, episode = episode.episodeNumber)
+            return handOver(title, source, episode.streamUrl, episode.httpHeaders, pid, MediaType.EPISODE, episode.id, startPositionMs, episode = episode.episodeNumber, knownDurationMs = (episode.durationSecs ?: 0) * 1000L)
         }
 
         if (!dataSaver.allowsStreaming()) return false
@@ -490,7 +490,7 @@ class VodTuner(
         val pid = currentProfileId() ?: return false
         if (!allows(pid, movie.categoryId)) return false
         val source = withContext(Dispatchers.IO) { sourceDao.getById(movie.sourceId) }
-        return handOver(movie.name, source, movie.streamUrl, movie.httpHeaders, pid, MediaType.MOVIE, movie.id, savedPositionMs(pid, MediaType.MOVIE, movie.id), movieId = movie.remoteId)
+        return handOver(movie.name, source, movie.streamUrl, movie.httpHeaders, pid, MediaType.MOVIE, movie.id, savedPositionMs(pid, MediaType.MOVIE, movie.id), movieId = movie.remoteId, knownDurationMs = (movie.durationSecs ?: 0) * 1000L)
     }
 
     /** [playExternal] for an episode of [show]. */
@@ -498,7 +498,7 @@ class VodTuner(
         val pid = currentProfileId() ?: return false
         if (!allows(pid, show.categoryId)) return false
         val source = withContext(Dispatchers.IO) { sourceDao.getById(show.sourceId) }
-        return handOver(show.name, source, episode.streamUrl, episode.httpHeaders, pid, MediaType.EPISODE, episode.id, savedPositionMs(pid, MediaType.EPISODE, episode.id), episode = episode.episodeNumber)
+        return handOver(show.name, source, episode.streamUrl, episode.httpHeaders, pid, MediaType.EPISODE, episode.id, savedPositionMs(pid, MediaType.EPISODE, episode.id), episode = episode.episodeNumber, knownDurationMs = (episode.durationSecs ?: 0) * 1000L)
     }
 
     private suspend fun savedPositionMs(profileId: Long, mediaType: MediaType, itemId: Long): Long =
@@ -633,6 +633,8 @@ class VodTuner(
         startPositionMs: Long,
         movieId: String? = null,
         episode: Int? = null,
+        /** glcn: the item's own length, for a player that closes without saying where it stopped (VLC at the end). */
+        knownDurationMs: Long = 0L,
     ): Boolean {
         val url = resolve(source, streamUrl, movieId = movieId, episode = episode) ?: return false
         externalPlayerLauncher.launch(
@@ -641,6 +643,7 @@ class VodTuner(
             userAgent = source?.userAgent,
             httpHeaders = SourceOverrides.headersWithReferer(httpHeaders, source),
             startPositionMs = startPositionMs,
+            onResult = { outcome -> saveExternal(profileId, mediaType, itemId, knownDurationMs, outcome) },
         )
         runCatching {
             withContext(Dispatchers.IO) {
@@ -648,6 +651,27 @@ class VodTuner(
             }
         }
         return false
+    }
+
+    /**
+     * glcn: where VLC / MX Player stopped, saved as this phone's own player saves it — the end credits (last 7 %, never
+     * under 1:30) or the end count as watched. VLC, after playing to the end on its own, says nothing of where it
+     * stopped: the item's own length stands in then. Before, nothing came back: no progress, never watched.
+     */
+    private fun saveExternal(profileId: Long, mediaType: MediaType, itemId: Long, knownDurationMs: Long, outcome: ExternalPlayerLauncher.Outcome) {
+        scope.launch {
+            val ended = outcome.finishedWithin(knownDurationMs)
+            val dur = if (outcome.durationMs > 0) outcome.durationMs else if (ended) knownDurationMs else return@launch
+            val raw = outcome.positionMs
+            val inCredits = mediaType == MediaType.EPISODE && raw > 0 && dur - raw <= maxOf(CREDITS_MIN_MS, (dur * CREDITS_SHARE).toLong())
+            val pos = if (ended || outcome.finished || inCredits) dur else raw
+            if (pos <= 0) return@launch
+            runCatching {
+                withContext(Dispatchers.IO) {
+                    progressDao.save(PlaybackProgressEntity(profileId = profileId, mediaType = mediaType, itemId = itemId, positionMs = pos, durationMs = dur))
+                }
+            }
+        }
     }
 
     /**
