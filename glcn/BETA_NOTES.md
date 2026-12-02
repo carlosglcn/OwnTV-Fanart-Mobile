@@ -21,3 +21,5 @@ Versión de pruebas de OwnTV Fanart. Se instala al lado de la normal.
 - 📺 Seguir viendo: una serie ya no desaparece tras acabar un capítulo si luego empiezas el siguiente y no llega a abrirse.
 
 - 🧾 Informe de reproducción: incluye el mapa del equipo (decodificadores, formatos de audio de la salida, pantalla).
+
+- 🖼️ mpv por software a 10 bits: se pinta según lo que admite la GPU (10 bits reales o conversión a 8 bits), en vez de quedarse en negro.
