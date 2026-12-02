@@ -24,3 +24,4 @@ Versión de pruebas de OwnTV Fanart. Se instala al lado de la normal.
 
 - 🖼️ mpv por software a 10 bits: se pinta según lo que admite la GPU (10 bits reales o conversión a 8 bits), en vez de quedarse en negro.
 - 🎞️ Películas y series: si el móvil no tiene ningún decodificador para el vídeo, ExoPlayer lo pasa a mpv en cuanto lee el archivo, en lugar de quedarse con sonido y pantalla en negro.
+- 🔍 Canales SD: se abren en mpv con imagen mejorada (desentrelazado, menos bandas y reescalado con RAVU-Lite). La app aprende qué canales son SD la primera vez que los abre.
