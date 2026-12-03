@@ -26,3 +26,4 @@ Versión de pruebas de OwnTV Fanart. Se instala al lado de la normal.
 - 🎞️ Películas y series: si el móvil no tiene ningún decodificador para el vídeo, ExoPlayer lo pasa a mpv en cuanto lee el archivo, en lugar de quedarse con sonido y pantalla en negro.
 - 🔍 Canales SD: se abren en mpv con imagen mejorada (desentrelazado, menos bandas y reescalado con RAVU-Lite). La app aprende qué canales son SD la primera vez que los abre.
 - 🔍 Canales SD: si un canal resulta ser SD sin decirlo en el nombre, se reabre al momento en mpv con la imagen mejorada (solo esa primera vez; después ya se abre así).
+- ✨ Canales SD: limpieza de bloques y ruido, nitidez adaptativa y nivel de mejora según lo que pueda mover el dispositivo; los 720×576 se marcan como 576p.
