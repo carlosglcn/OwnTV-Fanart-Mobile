@@ -1,0 +1,4 @@
+status=success
+app=cb15fcd86bb7f5e52196d42507f248c77f855948
+core=d0e996f8d5da8e2b30e706f3b86c960cb260bb3e
+run=https://github.com/galcn10/OwnTV-Fanart-Mobile/actions/runs/47428204325
