@@ -28,3 +28,4 @@ Versión de pruebas de OwnTV Fanart. Se instala al lado de la normal.
 - 🔍 Canales SD: si un canal resulta ser SD sin decirlo en el nombre, se reabre al momento en mpv con la imagen mejorada (solo esa primera vez; después ya se abre así).
 - ✨ Canales SD: limpieza de bloques y ruido, nitidez adaptativa y nivel de mejora según lo que pueda mover el dispositivo; los 720×576 se marcan como 576p.
 - 🔄 Incorporado lo último del autor original (OwnTV Mobile 1.1.3 y núcleo 1.0.73): guardar historial por perfil y sección, la tarjeta «Ahora / A continuación» sigue la hora, gestos del reproductor (deslizar de lado para cambiar de canal, qué hace deslizar hacia abajo, brillo/volumen), girar el vídeo con la rotación automática apagada, catch-up por la vía directa y arreglos de Stalker. Deslizar hacia arriba sigue abriendo el cambio rápido de canal.
+- ⏭️ Saltar intro: no aparece si la intro dura menos de 10 segundos (series como «Él y ella», con solo un rótulo de unos segundos).
