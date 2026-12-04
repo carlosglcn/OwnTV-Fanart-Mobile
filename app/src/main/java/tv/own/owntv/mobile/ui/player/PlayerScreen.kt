@@ -102,10 +102,12 @@ private const val HUD_TIMEOUT_MS = 900L
 /** How long the unlock pill stays up after a touch on the locked screen. */
 private const val UNLOCK_PILL_MS = 3_000L
 
+/** How long the phone must be held the other way before the rotate button appears, and how long it stays. */
+private const val ROTATE_SETTLE_MS = 1_000L
+private const val ROTATE_OFFER_MS = 5_000L
+
 /** How long a confirmation line stays over the picture. */
 private const val TOAST_MS = 1_800L
-/** "Skip button: first 10 seconds" — how long it stays after the playhead reaches the part. */
-private const val SKIP_BUTTON_FIRST_MS = 10_000L
 private const val HINT_MS = 6_000L
 private const val SPEED_HOLD = 2.0
 
@@ -326,6 +328,10 @@ fun PlayerScreen(
     LaunchedEffect(activeEngine) { activeEngine.exitAudioOnly() }
     // How far a value moves per centimetre of finger. 100 is the untouched behaviour.
     val gestureSensitivity by settings.gestureSensitivityPct.collectAsStateWithLifecycle(100)
+    // Settings › Watching: what the swipes do. The defaults are the gestures the player always had.
+    val swipeSidewaysLive by settings.swipeSidewaysLive.collectAsStateWithLifecycle(SettingsRepository.SwipeSidewaysLive.SEEK)
+    val swipeDownAction by settings.swipeDownAction.collectAsStateWithLifecycle(SettingsRepository.SwipeDownAction.MINI_PLAYER)
+    val swipeLevels by settings.swipeLevels.collectAsStateWithLifecycle(true)
 
     // A replay has an end and therefore a seek bar; the live edge and a rewind into the archive have
     // neither, and get the live bar instead.
@@ -435,8 +441,7 @@ fun PlayerScreen(
     val skipWindowOpen by remember(activeSkip, skipButtonShow, positionState) {
         derivedStateOf {
             val a = activeSkip
-            a != null && (skipButtonShow == tv.own.owntv.core.skip.SkipButtonShow.WHOLE ||
-                positionState.value - a.enteredAtMs < SKIP_BUTTON_FIRST_MS)
+            a != null && skipButtonShow.showsAt(positionState.value - a.enteredAtMs)
         }
     }
     val showSkipPill = activeSkip != null && !isLive && error == null && !showNextCard && !showNextNotice &&
@@ -555,13 +560,17 @@ fun PlayerScreen(
                 applied
             }
         }
-        activity?.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+        // Turn to landscape only while auto-rotate is on. With it off the player holds the device's
+        // natural orientation (below) and offers its own rotate button: forcing landscape there turned
+        // the screen, and the phone's lock turned it straight back a moment later.
+        if (ScreenOrientation.autoRotateOn(context)) activity?.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
         pip.playerOnScreen.value = true
         onDispose {
             pip.playerOnScreen.value = false
             if (decor != null) ViewCompat.setOnApplyWindowInsetsListener(decor, null)
             insets?.show(WindowInsetsCompat.Type.systemBars())
-            activity?.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+            // Back to the browse screens' orientation: natural with auto-rotate off, the phone's with it on.
+            activity?.let { it.requestedOrientation = ScreenOrientation.browse(it) }
             if (window != null) {
                 window.attributes = window.attributes.apply {
                     screenBrightness = WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE
@@ -572,10 +581,42 @@ fun PlayerScreen(
             }
         }
     }
-    // Once the rotation has actually happened, hand the orientation back: the request above was to
-    // arrive in landscape, not to stay there.
-    LaunchedEffect(landscape) {
-        if (landscape) activity?.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+    // Auto-rotate on: once the rotation has actually happened, hand the orientation back — the request
+    // above was to arrive in landscape, not to stay there. With it off this would hand the screen to
+    // the phone's lock, which turns it back.
+    val autoRotate by rememberAutoRotateOn()
+    LaunchedEffect(landscape, autoRotate) {
+        if (autoRotate && landscape) activity?.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+    }
+    // Auto-rotate off: hold the natural orientation, or the other one once the viewer turned the
+    // picture with the rotate button. Switched on mid-film, the phone takes over again.
+    var turned by remember { mutableStateOf(false) }
+    var holding by remember { mutableStateOf(false) }
+    LaunchedEffect(autoRotate, turned) {
+        val host = activity ?: return@LaunchedEffect
+        if (!autoRotate) {
+            host.requestedOrientation = ScreenOrientation.player(host, turned)
+            holding = true
+        } else if (holding) {
+            host.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+            holding = false
+            turned = false
+        }
+    }
+    // The system's rotate button moves the phone's lock and is hidden while an app holds an
+    // orientation, so with auto-rotate off the player offers its own: held the other way than the
+    // picture for a moment, the phone gets a rotate button in a corner, which fades again.
+    val heldTurned by rememberHeldTurned(enabled = !autoRotate && !inPip)
+    val shownTurned = landscape != ScreenOrientation.naturalIsLandscape(context)
+    var rotateOffered by remember { mutableStateOf(false) }
+    LaunchedEffect(heldTurned, shownTurned) {
+        rotateOffered = false
+        val held = heldTurned ?: return@LaunchedEffect
+        if (held == shownTurned) return@LaunchedEffect
+        delay(ROTATE_SETTLE_MS)
+        rotateOffered = true
+        delay(ROTATE_OFFER_MS)
+        rotateOffered = false
     }
 
     fun setBrightness(value: Float) {
@@ -706,7 +747,14 @@ fun PlayerScreen(
                     activeEngine.setZoomModeByUser(mode)
                     showHud(GestureFeedback.Zoom(mode))
                 },
-                onSwipeDown = onExit,
+                onSwipeDown = {
+                    // Films and series have no channel list, so for them the swipe always docks.
+                    if (isLive && swipeDownAction == SettingsRepository.SwipeDownAction.CHANNELS) {
+                        sheet = PlayerSheet.CHANNELS
+                    } else {
+                        onExit()
+                    }
+                },
                 // glcn: swiping up opens the quick zap panel (the categories are a button on the bar).
                 onSwipeUp = { if (isLive) quickZap = true },
                 onSpeedHold = { held ->
@@ -733,6 +781,16 @@ fun PlayerScreen(
                     )
                 },
                 sensitivity = gestureSensitivity / 100f,
+                levelSwipes = swipeLevels,
+                // Same step as Channel +/- in the picture-in-picture window, debounce included.
+                onZap = if (isLive && swipeSidewaysLive == SettingsRepository.SwipeSidewaysLive.CHANNEL) {
+                    { next ->
+                        tuner.step(if (next) 1 else -1)
+                        tick()
+                    }
+                } else {
+                    null
+                },
             )),
     ) {
         VideoStage(
@@ -1082,6 +1140,28 @@ fun PlayerScreen(
                         ),
                     )
                 }
+            }
+        }
+
+        // The rotate button, in the corner across from the skip button and as clear of the dock.
+        androidx.compose.animation.AnimatedVisibility(
+            visible = rotateOffered && !locked && !inPip,
+            enter = androidx.compose.animation.fadeIn(),
+            exit = androidx.compose.animation.fadeOut(),
+            modifier = Modifier
+                .align(Alignment.BottomStart)
+                .systemBarsPadding()
+                .padding(start = 16.dp, bottom = 140.dp),
+        ) {
+            TransportCapsule {
+                CtrlButton(
+                    icon = MobileIcons.ScreenRotation,
+                    label = stringResource(R.string.player_rotate_screen),
+                    onClick = {
+                        turned = heldTurned == true
+                        rotateOffered = false
+                    },
+                )
             }
         }
 
